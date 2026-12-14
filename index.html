@@ -1,11 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Portal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1020">
+<title>Arcade Portal</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1020;--panel:#171d31;--line:#303a58;--text:#f3f5fc;--muted:#aab4ca;--accent:#8d7aff;--mint:#63e2b8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#24284e,var(--bg) 64%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1060px,94vw);margin:auto;padding:30px 0 44px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:.9rem}.panel{background:#171d31ef;border:1px solid var(--line);border-radius:19px;padding:clamp(14px,3vw,24px);box-shadow:0 20px 70px #0005}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-bottom:16px}.gamepick,button,.linkbtn{border:1px solid var(--line);border-radius:10px;background:#252d47;color:var(--text);padding:9px 13px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.gamepick.active,.primary{background:var(--accent);border-color:var(--accent)}button:hover,.linkbtn:hover,.gamepick:hover{filter:brightness(1.13)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.title h1{font-size:clamp(1.35rem,3vw,1.8rem);margin:0}.title p{margin:2px 0 0;color:var(--muted);font-size:.92rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.framebox{position:relative;background:#090c15;border:1px solid #3a4565;border-radius:13px;overflow:hidden;min-height:320px;aspect-ratio:16/9}iframe{width:100%;height:100%;min-height:320px;border:0;display:block;background:#090c15}.below{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:13px 2px 0;color:var(--muted);font-size:.9rem}.below a{color:#c7bdff}.note{text-align:center;color:var(--muted);font-size:.82rem;margin:17px 0 0}@media(max-width:580px){.wrap{padding-top:18px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions>*{flex:1;text-align:center}header{margin-bottom:14px}.framebox,iframe{min-height:55vh}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#24284e,var(--bg) 64%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1060px,94vw);margin:auto;padding:30px 0 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:.9rem}
+.panel{background:#171d31ef;border:1px solid var(--line);border-radius:19px;padding:clamp(14px,3vw,24px);box-shadow:0 20px 70px #0005}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-bottom:16px}
+.gamepick,button,.linkbtn{border:1px solid var(--line);border-radius:10px;background:#252d47;color:var(--text);padding:9px 13px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.gamepick.active,.primary{background:var(--accent);border-color:var(--accent)}button:hover,.linkbtn:hover,.gamepick:hover{filter:brightness(1.13)}button:disabled{cursor:not-allowed;opacity:.6;filter:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.title h1{font-size:clamp(1.35rem,3vw,1.8rem);margin:0}.title p{margin:2px 0 0;color:var(--muted);font-size:.92rem}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.framebox{position:relative;background:#090c15;border:1px solid #3a4565;border-radius:13px;overflow:hidden;min-height:320px;aspect-ratio:16/9}iframe{width:100%;height:100%;min-height:320px;border:0;display:block;background:#090c15}
+.below{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:13px 2px 0;color:var(--muted);font-size:.9rem}.below a{color:#c7bdff}.note{text-align:center;color:var(--muted);font-size:.82rem;margin:17px 0 0}
+.assistant{margin-top:18px}.assistant-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}.assistant-head h2{margin:0;font-size:1.35rem}.assistant-head p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.ai-badge{border:1px solid #655b9f;background:#292542;color:#ded7ff;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:750;white-space:nowrap}
+.ai-status{min-height:26px;color:#c8c0ff;font-size:.9rem;margin:0 0 10px}.ai-status[data-state="ready"]{color:var(--mint)}.ai-status[data-state="error"]{color:#ffb3bd}
+.ai-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ai-actions button{padding:8px 12px}.progress{height:8px;border-radius:10px;background:#0c1020;overflow:hidden;border:1px solid var(--line);flex:1;min-width:120px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));transition:width .25s}
+.chat-log{height:min(42vh,390px);min-height:210px;overflow:auto;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:13px;background:#0e1323;padding:13px;margin-bottom:12px;scroll-behavior:smooth}.message{max-width:min(88%,760px);white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 13px;border-radius:14px}.message.assistant{align-self:flex-start;background:#212a42;border:1px solid #34405e}.message.user{align-self:flex-end;background:#413875;border:1px solid #665ca0}.message-label{display:block;font-size:.72rem;color:#c2cce0;font-weight:800;margin-bottom:3px}.message p{margin:0}.empty-chat{color:var(--muted);margin:auto;text-align:center;max-width:480px}.chat-form{display:flex;gap:9px;align-items:flex-end}.chat-form textarea{flex:1;resize:vertical;min-height:48px;max-height:160px;border-radius:10px;border:1px solid var(--line);background:#0e1323;color:var(--text);padding:11px;font:inherit}.chat-form textarea:focus{outline:2px solid #8d7aff;outline-offset:1px}.chat-form button{min-height:48px}.privacy{color:var(--muted);font-size:.82rem;margin:9px 2px 0}.privacy a{color:#c7bdff}
+@media(max-width:580px){.wrap{padding-top:18px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions>*{flex:1;text-align:center}header{margin-bottom:14px}.framebox,iframe{min-height:55vh}.assistant-head{flex-direction:column}.ai-actions{align-items:stretch}.progress{order:3;flex-basis:100%}.chat-form{align-items:stretch;flex-direction:column}.chat-form button{width:100%}.message{max-width:96%}}
 </style>
 </head>
 <body>
@@ -16,6 +34,14 @@
 <div class="top"><div class="title"><h1 id="gameTitle">Drift Boss</h1><p id="gameHint">Tap or click to steer and stay on the track.</p></div><div class="actions"><button id="reload">Reload game</button><button class="primary" id="fullscreen">Fullscreen</button></div></div>
 <div class="framebox"><iframe id="game" title="Drift Boss browser game" src="https://landsedu112.github.io/g5/class-472/" allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="no-referrer"></iframe></div>
 <div class="below"><span>If the game stays blank, try opening it directly:</span><a id="openGame" href="https://landsedu112.github.io/g5/class-472/" target="_blank" rel="noopener noreferrer">Open Drift Boss in a new tab ↗</a></div>
+</section>
+<section class="panel assistant" aria-labelledby="assistantTitle">
+<div class="assistant-head"><div><h2 id="assistantTitle">Homework helper</h2><p>A small AI tutor that explains ideas and works through problems with you.</p></div><span class="ai-badge">Runs on this device</span></div>
+<p id="aiStatus" class="ai-status" role="status" aria-live="polite" data-state="idle">Start the helper to download the AI model.</p>
+<div class="ai-actions"><button id="startAI" class="primary">Start AI</button><button id="clearChat" type="button">Clear chat</button><div class="progress" aria-label="AI model download progress"><span id="progressBar"></span></div></div>
+<div id="chatLog" class="chat-log" role="log" aria-live="polite" aria-relevant="additions text"><p class="empty-chat">Ask a question about homework, or ask for help understanding a topic.</p></div>
+<form id="chatForm" class="chat-form"><textarea id="chatInput" aria-label="Your homework question" maxlength="3000" placeholder="Type a homework question…" disabled></textarea><button id="sendButton" class="primary" type="submit" disabled>Send</button></form>
+<p class="privacy">Powered by <a href="https://huggingface.co/HuggingFaceTB/SmolLM3-3B" target="_blank" rel="noopener noreferrer">SmolLM3 3B</a>. First use needs internet and downloads about 2 GB; Chrome usually keeps the model in its cache. Your chat stays in this page and is not sent to an AI service. It needs a recent Chrome browser with WebGPU and enough graphics memory. Answers can be wrong, so check important work. <a href="https://webllm.mlc.ai/docs/user/get_started.html" target="_blank" rel="noopener noreferrer">About this in-browser AI</a></p>
 </section>
 <p class="note">Games are hosted by their original sites. They need internet, and some sites may not allow embedding.</p>
 </main>
@@ -29,10 +55,45 @@ const games={
  agar:{name:'Agar.io',hint:'Grow your cell by collecting pellets and outmaneuvering rivals.',url:'https://agar.io/'},
  slither:{name:'Slither.io',hint:'Guide your snake, collect glowing orbs, and avoid other players.',url:'https://slither.io/'}
 };
-let selected='drift';const frame=document.querySelector('#game'),title=document.querySelector('#gameTitle'),hint=document.querySelector('#gameHint'),open=document.querySelector('#openGame');
+let selected='drift';
+const frame=document.querySelector('#game'),title=document.querySelector('#gameTitle'),hint=document.querySelector('#gameHint'),open=document.querySelector('#openGame');
 function choose(id){selected=id;const game=games[id];title.textContent=game.name;hint.textContent=game.hint;frame.title=game.name+' browser game';frame.src=game.url;open.href=game.url;open.textContent='Open '+game.name+' in a new tab ↗';document.querySelectorAll('.gamepick').forEach(b=>b.classList.toggle('active',b.dataset.id===id))}
 document.querySelectorAll('.gamepick').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.id)));
 document.querySelector('#fullscreen').addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()}catch{}});
 document.querySelector('#reload').addEventListener('click',()=>{frame.src=games[selected].url});
+
+const modelId='SmolLM3-3B-q4f16_1-MLC';
+const tutorPrompt='You are a kind, clear homework tutor for a high-school student. Help the student understand and solve their question step by step. For math and science, show the reasoning and check the result. For writing, help brainstorm, outline, revise, and explain choices instead of writing work to submit as-is. Keep answers age-appropriate and focused. If you are unsure, say so. Do not claim to browse the internet or know current facts.';
+const aiStatus=document.querySelector('#aiStatus'),startButton=document.querySelector('#startAI'),clearButton=document.querySelector('#clearChat'),progressBar=document.querySelector('#progressBar'),chatLog=document.querySelector('#chatLog'),chatInput=document.querySelector('#chatInput'),sendButton=document.querySelector('#sendButton'),chatForm=document.querySelector('#chatForm');
+let engine=null,modelLoading=false,busy=false,messages=[];
+function setAIStatus(message,state='idle'){aiStatus.textContent=message;aiStatus.dataset.state=state}
+function addMessage(role,content){if(chatLog.querySelector('.empty-chat'))chatLog.replaceChildren();const article=document.createElement('article');article.className='message '+role;const label=document.createElement('span');label.className='message-label';label.textContent=role==='user'?'You':'Homework helper';const body=document.createElement('p');body.textContent=content;article.append(label,body);chatLog.append(article);chatLog.scrollTop=chatLog.scrollHeight;return body}
+function showEmptyChat(){chatLog.innerHTML='';const message=document.createElement('p');message.className='empty-chat';message.textContent='Ask a question about homework, or ask for help understanding a topic.';chatLog.append(message)}
+async function startAI(){
+ if(engine||modelLoading)return;
+ if(!navigator.gpu){setAIStatus('This Chrome device does not have WebGPU enabled, which the on-device AI needs. Try a recent Chrome version and a device with WebGPU support.','error');return}
+ modelLoading=true;startButton.disabled=true;startButton.textContent='Loading…';setAIStatus('Connecting to the model files… This first download is about 2 GB. Keep this page open.');progressBar.style.width='0%';
+ try{
+  const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
+  engine=await webllm.CreateMLCEngine(modelId,{initProgressCallback(progress){if(progress&&typeof progress.progress==='number')progressBar.style.width=Math.max(0,Math.min(100,progress.progress*100))+'%';setAIStatus(progress?.text||'Preparing the homework helper…')}});
+  progressBar.style.width='100%';setAIStatus('Ready. Ask a homework question.','ready');chatInput.disabled=false;sendButton.disabled=false;chatInput.focus();startButton.textContent='AI ready';
+ }catch(error){console.error('AI could not start',error);engine=null;startButton.disabled=false;startButton.textContent='Try again';setAIStatus('The AI could not load. Check your connection and available device memory, then try again.','error')}
+ finally{modelLoading=false}
+}
+startButton.addEventListener('click',startAI);
+clearButton.addEventListener('click',()=>{if(busy)return;messages=[];showEmptyChat();if(engine)setAIStatus('Chat cleared. Your next question starts a fresh conversation.','ready')});
+chatForm.addEventListener('submit',async event=>{
+ event.preventDefault();const prompt=chatInput.value.trim();if(!prompt||!engine||busy)return;
+ busy=true;chatInput.value='';chatInput.disabled=true;sendButton.disabled=true;messages.push({role:'user',content:prompt});addMessage('user',prompt);const responseBody=addMessage('assistant','');setAIStatus('Thinking…','idle');
+ try{
+  const context=messages.slice(-8);
+  const stream=await engine.chat.completions.create({messages:[{role:'system',content:tutorPrompt},...context],stream:true,temperature:0.4,max_tokens:450});
+  let answer='';for await(const part of stream){answer+=part.choices?.[0]?.delta?.content||'';responseBody.textContent=answer;chatLog.scrollTop=chatLog.scrollHeight}
+  if(!answer.trim())answer='I could not make a clear answer. Try asking in a different way.';
+  responseBody.textContent=answer;messages.push({role:'assistant',content:answer});messages=messages.slice(-8);setAIStatus('Ready for another question.','ready');
+ }catch(error){console.error('AI response failed',error);messages.pop();responseBody.textContent='I ran into a problem making that answer. Try again with a shorter question.';setAIStatus('The answer did not finish. Try again.','error')}
+ finally{busy=false;chatInput.disabled=false;sendButton.disabled=false;chatInput.focus()}
+});
 </script>
-</body></html>
+</body>
+</html>
