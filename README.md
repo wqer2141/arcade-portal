@@ -1,6 +1,6 @@
 # Arcade Portal
 
-A static game portal with Drift Boss, Territorial.io, Smash Karts, Bloxd.io, Shell Shockers, Agar.io, and Slither.io. The games are served by their original websites, so players need an internet connection. A game may need to be opened directly if its host blocks embedding.
+A static game portal with Drift Boss, Territorial.io, Smash Karts, Bloxd.io, Shell Shockers, Agar.io, and Slither.io. The games are served by their original websites, so players need an internet connection. Smash Karts, Shell Shockers, Agar.io, and Slither.io are launched directly in the current tab because they do not load reliably inside the portal's embedded player. Use the browser's Back button to return.
 
 The Homework Helper runs the SmolLM3 3B model in the browser with WebLLM. It does not use an AI API key or send chat messages to a model server. On first use, the browser downloads about 2 GB of model files from Hugging Face and caches them locally. The helper needs a recent Chrome browser with WebGPU support and enough graphics memory; it may not run on every Chromebook. Its answers can be wrong, so users should check important work.
 

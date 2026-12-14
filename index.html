@@ -17,7 +17,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .gamepick,button,.linkbtn{border:1px solid var(--line);border-radius:10px;background:#252d47;color:var(--text);padding:9px 13px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .gamepick.active,.primary{background:var(--accent);border-color:var(--accent)}button:hover,.linkbtn:hover,.gamepick:hover{filter:brightness(1.13)}button:disabled{cursor:not-allowed;opacity:.6;filter:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.title h1{font-size:clamp(1.35rem,3vw,1.8rem);margin:0}.title p{margin:2px 0 0;color:var(--muted);font-size:.92rem}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.framebox{position:relative;background:#090c15;border:1px solid #3a4565;border-radius:13px;overflow:hidden;min-height:320px;aspect-ratio:16/9}iframe{width:100%;height:100%;min-height:320px;border:0;display:block;background:#090c15}
+.framebox{position:relative;background:#090c15;border:1px solid #3a4565;border-radius:13px;overflow:hidden;min-height:320px;aspect-ratio:16/9}iframe{width:100%;height:100%;min-height:320px;border:0;display:block;background:#090c15}iframe[hidden]{display:none}.direct-launch{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:radial-gradient(ellipse at top,#25294e,#0d1020 72%)}.direct-launch[hidden]{display:none}.launch-card{width:min(520px,96%)}.launch-card h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.8rem)}.launch-card p{color:var(--muted);margin:0 0 18px}.launch-button{display:inline-block;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:10px;padding:11px 18px;font-weight:800;text-decoration:none}.launch-button:hover{filter:brightness(1.13)}.launch-help{display:block;color:var(--muted);font-size:.85rem;margin-top:12px}
 .below{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:13px 2px 0;color:var(--muted);font-size:.9rem}.below a{color:#c7bdff}.note{text-align:center;color:var(--muted);font-size:.82rem;margin:17px 0 0}
 .assistant{margin-top:18px}.assistant-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}.assistant-head h2{margin:0;font-size:1.35rem}.assistant-head p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.ai-badge{border:1px solid #655b9f;background:#292542;color:#ded7ff;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:750;white-space:nowrap}
 .ai-status{min-height:26px;color:#c8c0ff;font-size:.9rem;margin:0 0 10px}.ai-status[data-state="ready"]{color:var(--mint)}.ai-status[data-state="error"]{color:#ffb3bd}
@@ -32,8 +32,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 <section class="panel">
 <nav class="games" aria-label="Choose a game"><button class="gamepick active" data-id="drift">🏎️ Drift Boss</button><button class="gamepick" data-id="territorial">🗺️ Territorial.io</button><button class="gamepick" data-id="smash">🏁 Smash Karts</button><button class="gamepick" data-id="bloxd">🧱 Bloxd.io</button><button class="gamepick" data-id="shell">🍳 Shell Shockers</button><button class="gamepick" data-id="agar">🟢 Agar.io</button><button class="gamepick" data-id="slither">🐍 Slither.io</button></nav>
 <div class="top"><div class="title"><h1 id="gameTitle">Drift Boss</h1><p id="gameHint">Tap or click to steer and stay on the track.</p></div><div class="actions"><button id="reload">Reload game</button><button class="primary" id="fullscreen">Fullscreen</button></div></div>
-<div class="framebox"><iframe id="game" title="Drift Boss browser game" src="https://landsedu112.github.io/g5/class-472/" allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="no-referrer"></iframe></div>
-<div class="below"><span>If the game stays blank, try opening it directly:</span><a id="openGame" href="https://landsedu112.github.io/g5/class-472/" target="_blank" rel="noopener noreferrer">Open Drift Boss in a new tab ↗</a></div>
+<div class="framebox" id="framebox"><iframe id="game" title="Drift Boss browser game" src="https://landsedu112.github.io/g5/class-472/" allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="no-referrer"></iframe><div id="directLaunch" class="direct-launch" hidden><div class="launch-card"><h2 id="directTitle">Play game</h2><p id="directMessage"></p><a id="directButton" class="launch-button" href="#" target="_self">Play game</a><span class="launch-help">The game opens in this tab. Use your browser’s Back button to return to the portal.</span></div></div></div>
+<div class="below" id="embedFallback"><span>If the game stays blank, try opening it directly:</span><a id="openGame" href="https://landsedu112.github.io/g5/class-472/" target="_blank" rel="noopener noreferrer">Open Drift Boss in a new tab ↗</a></div>
 </section>
 <section class="panel assistant" aria-labelledby="assistantTitle">
 <div class="assistant-head"><div><h2 id="assistantTitle">Homework helper</h2><p>A small AI tutor that explains ideas and works through problems with you.</p></div><span class="ai-badge">Runs on this device</span></div>
@@ -49,18 +49,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 const games={
  drift:{name:'Drift Boss',hint:'Tap or click to steer and stay on the track.',url:'https://landsedu112.github.io/g5/class-472/'},
  territorial:{name:'Territorial.io',hint:'Expand your territory and compete against other players or bots.',url:'https://www.territorial.io/'},
- smash:{name:'Smash Karts',hint:'Race and battle in a 3D multiplayer kart arena.',url:'https://smashkarts.io/'},
+ smash:{name:'Smash Karts',hint:'Race and battle in a 3D multiplayer kart arena.',url:'https://smashkarts.io/',directOnly:true},
  bloxd:{name:'Bloxd.io',hint:'Explore voxel worlds and jump into creative multiplayer modes.',url:'https://bloxd.io/'},
- shell:{name:'Shell Shockers',hint:'Join a cartoon egg-themed online first-person shooter.',url:'https://shellshock.io/'},
- agar:{name:'Agar.io',hint:'Grow your cell by collecting pellets and outmaneuvering rivals.',url:'https://agar.io/'},
- slither:{name:'Slither.io',hint:'Guide your snake, collect glowing orbs, and avoid other players.',url:'https://slither.io/'}
+ shell:{name:'Shell Shockers',hint:'Join a cartoon egg-themed online first-person shooter.',url:'https://shellshock.io/',directOnly:true},
+ agar:{name:'Agar.io',hint:'Grow your cell by collecting pellets and outmaneuvering rivals.',url:'https://agar.io/',directOnly:true},
+ slither:{name:'Slither.io',hint:'Guide your snake, collect glowing orbs, and avoid other players.',url:'https://slither.io/',directOnly:true}
 };
 let selected='drift';
-const frame=document.querySelector('#game'),title=document.querySelector('#gameTitle'),hint=document.querySelector('#gameHint'),open=document.querySelector('#openGame');
-function choose(id){selected=id;const game=games[id];title.textContent=game.name;hint.textContent=game.hint;frame.title=game.name+' browser game';frame.src=game.url;open.href=game.url;open.textContent='Open '+game.name+' in a new tab ↗';document.querySelectorAll('.gamepick').forEach(b=>b.classList.toggle('active',b.dataset.id===id))}
+const frame=document.querySelector('#game'),title=document.querySelector('#gameTitle'),hint=document.querySelector('#gameHint'),open=document.querySelector('#openGame'),embedFallback=document.querySelector('#embedFallback'),directLaunch=document.querySelector('#directLaunch'),directTitle=document.querySelector('#directTitle'),directMessage=document.querySelector('#directMessage'),directButton=document.querySelector('#directButton'),reloadButton=document.querySelector('#reload'),fullscreenButton=document.querySelector('#fullscreen');
+function choose(id){
+ selected=id;const game=games[id],direct=Boolean(game.directOnly);title.textContent=game.name;hint.textContent=game.hint;directLaunch.hidden=!direct;frame.hidden=direct;embedFallback.hidden=direct;fullscreenButton.hidden=direct;reloadButton.textContent=direct?'Play game':'Reload game';
+ if(direct){frame.src='about:blank';directTitle.textContent=game.name+' opens directly';directMessage.textContent=game.name+' does not load reliably inside the portal player. Open the official game in this tab to play.';directButton.href=game.url;directButton.textContent='Play '+game.name+' ↗'}
+ else{frame.title=game.name+' browser game';frame.src=game.url;open.href=game.url;open.textContent='Open '+game.name+' in a new tab ↗'}
+ document.querySelectorAll('.gamepick').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+}
 document.querySelectorAll('.gamepick').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.id)));
-document.querySelector('#fullscreen').addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()}catch{}});
-document.querySelector('#reload').addEventListener('click',()=>{frame.src=games[selected].url});
+fullscreenButton.addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()}catch{}});
+reloadButton.addEventListener('click',()=>{const game=games[selected];if(game.directOnly)window.location.assign(game.url);else frame.src=game.url});
 
 const modelId='SmolLM3-3B-q4f16_1-MLC';
 const tutorPrompt='You are a kind, clear homework tutor for a high-school student. Help the student understand and solve their question step by step. For math and science, show the reasoning and check the result. For writing, help brainstorm, outline, revise, and explain choices instead of writing work to submit as-is. Keep answers age-appropriate and focused. If you are unsure, say so. Do not claim to browse the internet or know current facts.';
