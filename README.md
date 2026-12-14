@@ -1,6 +1,6 @@
 # Arcade Portal
 
-A static game portal that embeds Drift Boss and Territorial.io. The games are served by their original websites, so players need an internet connection and a game may need to be opened directly if its host blocks embedding.
+A static game portal with Drift Boss, Territorial.io, Smash Karts, Bloxd.io, Shell Shockers, Agar.io, and Slither.io. The games are served by their original websites, so players need an internet connection. A game may need to be opened directly if its host blocks embedding.
 
 ## Publish with GitHub Pages
 
