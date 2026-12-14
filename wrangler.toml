@@ -1,0 +1,15 @@
+name = "arcade-portal-gemini"
+main = "gemini-worker.js"
+compatibility_date = "2026-12-13"
+workers_dev = true
+
+[secrets]
+required = ["GEMINI_API_KEY"]
+
+[[ratelimits]]
+name = "GEMINI_RATE_LIMITER"
+namespace_id = "738204615"
+
+  [ratelimits.simple]
+  limit = 8
+  period = 60

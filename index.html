@@ -22,6 +22,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .assistant{margin-top:18px}.assistant-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}.assistant-head h2{margin:0;font-size:1.35rem}.assistant-head p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.ai-badge{border:1px solid #655b9f;background:#292542;color:#ded7ff;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:750;white-space:nowrap}
 .ai-status{min-height:26px;color:#c8c0ff;font-size:.9rem;margin:0 0 10px}.ai-status[data-state="ready"]{color:var(--mint)}.ai-status[data-state="error"]{color:#ffb3bd}
 .ai-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ai-actions button{padding:8px 12px}.progress{height:8px;border-radius:10px;background:#0c1020;overflow:hidden;border:1px solid var(--line);flex:1;min-width:120px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));transition:width .25s}
+.gemini-config{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin:10px 0 12px}.gemini-config label{grid-column:1/-1;color:var(--muted);font-size:.86rem}.gemini-config input{min-width:0;border-radius:10px;border:1px solid var(--line);background:#0e1323;color:var(--text);padding:10px;font:inherit}.gemini-config input:focus{outline:2px solid #8d7aff;outline-offset:1px}
 .chat-log{height:min(42vh,390px);min-height:210px;overflow:auto;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:13px;background:#0e1323;padding:13px;margin-bottom:12px;scroll-behavior:smooth}.message{max-width:min(88%,760px);white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 13px;border-radius:14px}.message.assistant{align-self:flex-start;background:#212a42;border:1px solid #34405e}.message.user{align-self:flex-end;background:#413875;border:1px solid #665ca0}.message-label{display:block;font-size:.72rem;color:#c2cce0;font-weight:800;margin-bottom:3px}.message p{margin:0}.empty-chat{color:var(--muted);margin:auto;text-align:center;max-width:480px}.chat-form{display:flex;gap:9px;align-items:flex-end}.chat-form textarea{flex:1;resize:vertical;min-height:48px;max-height:160px;border-radius:10px;border:1px solid var(--line);background:#0e1323;color:var(--text);padding:11px;font:inherit}.chat-form textarea:focus{outline:2px solid #8d7aff;outline-offset:1px}.chat-form button{min-height:48px}.privacy{color:var(--muted);font-size:.82rem;margin:9px 2px 0}.privacy a{color:#c7bdff}
 @media(max-width:580px){.wrap{padding-top:18px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions>*{flex:1;text-align:center}header{margin-bottom:14px}.framebox,iframe{min-height:55vh}.assistant-head{flex-direction:column}.ai-actions{align-items:stretch}.progress{order:3;flex-basis:100%}.chat-form{align-items:stretch;flex-direction:column}.chat-form button{width:100%}.message{max-width:96%}}
 </style>
@@ -30,7 +31,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 <main class="wrap">
 <header><div class="brand">ARCADE<span> PORTAL</span></div><div class="tag">Browser games · Play in Chrome</div></header>
 <section class="panel">
-<nav class="games" aria-label="Choose a game"><button class="gamepick active" data-id="drift">🏎️ Drift Boss</button><button class="gamepick" data-id="territorial">🗺️ Territorial.io</button><button class="gamepick" data-id="smash">🏁 Smash Karts</button><button class="gamepick" data-id="bloxd">🧱 Bloxd.io</button><button class="gamepick" data-id="shell">🍳 Shell Shockers</button><button class="gamepick" data-id="agar">🟢 Agar.io</button><button class="gamepick" data-id="slither">🐍 Slither.io</button></nav>
+<nav class="games" aria-label="Choose a game"><button class="gamepick active" data-id="drift">🏎️ Drift Boss</button><button class="gamepick" data-id="territorial">🗺️ Territorial.io</button><button class="gamepick" data-id="bloxd">🧱 Bloxd.io</button><button class="gamepick" data-id="driveMad">🚙 Drive Mad</button><button class="gamepick" data-id="deadshot">🎯 DEADSHOT.io</button><button class="gamepick" data-id="diep">🛡️ Diep.io</button><button class="gamepick" data-id="smash">🏁 Smash Karts</button><button class="gamepick" data-id="shell">🍳 Shell Shockers</button><button class="gamepick" data-id="agar">🟢 Agar.io</button><button class="gamepick" data-id="slither">🐍 Slither.io</button></nav>
 <div class="top"><div class="title"><h1 id="gameTitle">Drift Boss</h1><p id="gameHint">Tap or click to steer and stay on the track.</p></div><div class="actions"><button id="reload">Reload game</button><button class="primary" id="fullscreen">Fullscreen</button></div></div>
 <div class="framebox" id="framebox"><iframe id="game" title="Drift Boss browser game" src="https://landsedu112.github.io/g5/class-472/" allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="no-referrer"></iframe><div id="directLaunch" class="direct-launch" hidden><div class="launch-card"><h2 id="directTitle">Play game</h2><p id="directMessage"></p><a id="directButton" class="launch-button" href="#" target="_self">Play game</a><span class="launch-help">The game opens in this tab. Use your browser’s Back button to return to the portal.</span></div></div></div>
 <div class="below" id="embedFallback"><span>If the game stays blank, try opening it directly:</span><a id="openGame" href="https://landsedu112.github.io/g5/class-472/" target="_blank" rel="noopener noreferrer">Open Drift Boss in a new tab ↗</a></div>
@@ -43,12 +44,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 <form id="chatForm" class="chat-form"><textarea id="chatInput" aria-label="Your homework question" maxlength="3000" placeholder="Type a homework question…" disabled></textarea><button id="sendButton" class="primary" type="submit" disabled>Send</button></form>
 <p class="privacy">Powered by <a href="https://huggingface.co/HuggingFaceTB/SmolLM3-3B" target="_blank" rel="noopener noreferrer">SmolLM3 3B</a>. First use needs internet and downloads about 2 GB; Chrome usually keeps the model in its cache. Your chat stays in this page and is not sent to an AI service. It needs a recent Chrome browser with WebGPU and enough graphics memory. Answers can be wrong, so check important work. <a href="https://webllm.mlc.ai/docs/user/get_started.html" target="_blank" rel="noopener noreferrer">About this in-browser AI</a></p>
 </section>
+<section class="panel assistant" aria-labelledby="geminiTitle">
+<div class="assistant-head"><div><h2 id="geminiTitle">Gemini homework helper</h2><p>A second tutor option that sends questions to Gemini through your private Worker.</p></div><span class="ai-badge">Online AI</span></div>
+<p id="geminiStatus" class="ai-status" role="status" aria-live="polite" data-state="idle">To connect, deploy the included Worker and enter its HTTPS address here.</p>
+<div class="gemini-config"><label for="geminiWorkerUrl">Your Gemini Worker address</label><input id="geminiWorkerUrl" type="url" placeholder="https://your-worker.your-account.workers.dev" autocomplete="url" spellcheck="false"><button id="connectGemini" class="primary" type="button">Connect</button></div>
+<div id="geminiLog" class="chat-log" role="log" aria-live="polite" aria-relevant="additions text"><p class="empty-chat">Connect your Worker to start a Gemini chat.</p></div>
+<form id="geminiForm" class="chat-form"><textarea id="geminiInput" aria-label="Your Gemini homework question" maxlength="3000" placeholder="Ask Gemini a homework question…" disabled></textarea><button id="geminiSend" class="primary" type="submit" disabled>Send</button><button id="clearGemini" type="button">Clear</button></form>
+<p class="privacy">Your question and recent chat are sent to Google through the Worker you configure. Do not enter passwords or private information. Gemini may make mistakes. The site does not ask for or store your API key; the Worker keeps it as a server-side secret.</p>
+</section>
 <p class="note">Games are hosted by their original sites. They need internet, and some sites may not allow embedding.</p>
 </main>
 <script>
 const games={
  drift:{name:'Drift Boss',hint:'Tap or click to steer and stay on the track.',url:'https://landsedu112.github.io/g5/class-472/'},
  territorial:{name:'Territorial.io',hint:'Expand your territory and compete against other players or bots.',url:'https://www.territorial.io/'},
+ driveMad:{name:'Drive Mad',hint:'Drive a small car across tricky physics-based levels.',url:'https://poki.com/en/g/drive-mad',directOnly:true},
+ deadshot:{name:'DEADSHOT.io',hint:'Enter a fast-paced 3D browser first-person shooter.',url:'https://deadshot.io/',directOnly:true},
+ diep:{name:'Diep.io',hint:'Build up your tank and battle through online arena modes.',url:'https://diep.io/',directOnly:true},
  smash:{name:'Smash Karts',hint:'Race and battle in a 3D multiplayer kart arena.',url:'https://smashkarts.io/',directOnly:true},
  bloxd:{name:'Bloxd.io',hint:'Explore voxel worlds and jump into creative multiplayer modes.',url:'https://bloxd.io/'},
  shell:{name:'Shell Shockers',hint:'Join a cartoon egg-themed online first-person shooter.',url:'https://shellshock.io/',directOnly:true},
@@ -68,7 +80,7 @@ fullscreenButton.addEventListener('click',async()=>{try{if(frame.requestFullscre
 reloadButton.addEventListener('click',()=>{const game=games[selected];if(game.directOnly)window.location.assign(game.url);else frame.src=game.url});
 
 const modelId='SmolLM3-3B-q4f16_1-MLC';
-const tutorPrompt='You are a kind, clear homework tutor for a high-school student. Help the student understand and solve their question step by step. For math and science, show the reasoning and check the result. For writing, help brainstorm, outline, revise, and explain choices instead of writing work to submit as-is. Keep answers age-appropriate and focused. If you are unsure, say so. Do not claim to browse the internet or know current facts.';
+const tutorPrompt='You are a kind, clear homework tutor for a student. Help the student understand and solve their question step by step. For math and science, show the reasoning and check the result. For writing, help brainstorm, outline, revise, and explain choices instead of writing work to submit as-is. Keep answers focused. If you are unsure, say so. Do not claim to browse the internet or know current facts.';
 const aiStatus=document.querySelector('#aiStatus'),startButton=document.querySelector('#startAI'),clearButton=document.querySelector('#clearChat'),progressBar=document.querySelector('#progressBar'),chatLog=document.querySelector('#chatLog'),chatInput=document.querySelector('#chatInput'),sendButton=document.querySelector('#sendButton'),chatForm=document.querySelector('#chatForm');
 let engine=null,modelLoading=false,busy=false,messages=[];
 function setAIStatus(message,state='idle'){aiStatus.textContent=message;aiStatus.dataset.state=state}
@@ -98,6 +110,32 @@ chatForm.addEventListener('submit',async event=>{
   responseBody.textContent=answer;messages.push({role:'assistant',content:answer});messages=messages.slice(-8);setAIStatus('Ready for another question.','ready');
  }catch(error){console.error('AI response failed',error);messages.pop();responseBody.textContent='I ran into a problem making that answer. Try again with a shorter question.';setAIStatus('The answer did not finish. Try again.','error')}
  finally{busy=false;chatInput.disabled=false;sendButton.disabled=false;chatInput.focus()}
+});
+
+const geminiStatus=document.querySelector('#geminiStatus'),geminiWorkerUrl=document.querySelector('#geminiWorkerUrl'),connectGemini=document.querySelector('#connectGemini'),geminiLog=document.querySelector('#geminiLog'),geminiForm=document.querySelector('#geminiForm'),geminiInput=document.querySelector('#geminiInput'),geminiSend=document.querySelector('#geminiSend'),clearGemini=document.querySelector('#clearGemini');
+let geminiEndpoint='',geminiBusy=false,geminiMessages=[];
+function setGeminiStatus(message,state='idle'){geminiStatus.textContent=message;geminiStatus.dataset.state=state}
+function addGeminiMessage(role,content){if(geminiLog.querySelector('.empty-chat'))geminiLog.replaceChildren();const article=document.createElement('article');article.className='message '+(role==='user'?'user':'assistant');const label=document.createElement('span');label.className='message-label';label.textContent=role==='user'?'You':'Gemini';const body=document.createElement('p');body.textContent=content;article.append(label,body);geminiLog.append(article);geminiLog.scrollTop=geminiLog.scrollHeight;return body}
+function emptyGeminiChat(){geminiLog.replaceChildren();const message=document.createElement('p');message.className='empty-chat';message.textContent=geminiEndpoint?'Ask a question and Gemini will help you work through it.':'Connect your Worker to start a Gemini chat.';geminiLog.append(message)}
+async function connectToGemini(){
+ const raw=geminiWorkerUrl.value.trim();let base;
+ try{const parsed=new URL(raw);if(parsed.protocol!=='https:'||parsed.username||parsed.password||parsed.search||parsed.hash)throw new Error();base=parsed.origin}
+ catch{setGeminiStatus('Enter the HTTPS address of your deployed Cloudflare Worker.','error');return}
+ connectGemini.disabled=true;setGeminiStatus('Checking the Worker connection…');
+ try{const response=await fetch(base+'/health',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||data.ok!==true||data.configured!==true)throw new Error();geminiEndpoint=base;localStorage.setItem('arcadePortalGeminiWorker',base);geminiInput.disabled=false;geminiSend.disabled=false;setGeminiStatus('Connected. Ask a question when you are ready.','ready');emptyGeminiChat()}
+ catch{geminiEndpoint='';geminiInput.disabled=true;geminiSend.disabled=true;setGeminiStatus('Could not connect. Check the Worker address, secret, and deployment settings.','error')}
+ finally{connectGemini.disabled=false}
+}
+connectGemini.addEventListener('click',connectToGemini);
+geminiWorkerUrl.value=localStorage.getItem('arcadePortalGeminiWorker')||'';
+if(geminiWorkerUrl.value)connectToGemini();
+clearGemini.addEventListener('click',()=>{if(geminiBusy)return;geminiMessages=[];emptyGeminiChat();if(geminiEndpoint)setGeminiStatus('Chat cleared. Ask a new question.','ready')});
+geminiForm.addEventListener('submit',async event=>{
+ event.preventDefault();const prompt=geminiInput.value.trim();if(!prompt||!geminiEndpoint||geminiBusy)return;
+ geminiBusy=true;geminiInput.value='';geminiInput.disabled=true;geminiSend.disabled=true;geminiMessages.push({role:'user',text:prompt});addGeminiMessage('user',prompt);const answerBody=addGeminiMessage('assistant','');setGeminiStatus('Gemini is thinking…');
+ try{const response=await fetch(geminiEndpoint+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:geminiMessages.slice(-8)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The Worker could not finish the request.');const answer=typeof data.text==='string'?data.text.trim():'';if(!answer)throw new Error('Gemini returned an empty answer.');answerBody.textContent=answer;geminiMessages.push({role:'assistant',text:answer});geminiMessages=geminiMessages.slice(-8);setGeminiStatus('Ready for another question.','ready')}
+ catch(error){console.error('Gemini request failed',error);geminiMessages.pop();answerBody.textContent=error.message||'The request failed. Check your Worker and try again.';setGeminiStatus('Gemini could not answer that question.','error')}
+ finally{geminiBusy=false;geminiInput.disabled=!geminiEndpoint;geminiSend.disabled=!geminiEndpoint;geminiInput.focus()}
 });
 </script>
 </body>
